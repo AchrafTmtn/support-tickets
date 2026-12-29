@@ -1,0 +1,49 @@
+# Render Blueprint: https://render.com/docs/infrastructure-as-code
+# Deploy with: Render Dashboard -> New -> Blueprint -> pick this repository.
+# Then paste your APP_KEY (php artisan key:generate --show) when Render asks.
+
+services:
+  - type: web
+    name: support-tickets
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /up
+    autoDeploy: true
+    envVars:
+      - key: APP_NAME
+        value: "Support Tickets"
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: false
+      - key: APP_KEY
+        sync: false
+      - key: APP_LOCALE
+        value: fr
+      - key: LOG_CHANNEL
+        value: stderr
+      - key: LOG_LEVEL
+        value: warning
+      - key: DB_CONNECTION
+        value: pgsql
+      - key: DB_URL
+        fromDatabase:
+          name: support-tickets-db
+          property: connectionString
+      - key: SESSION_DRIVER
+        value: database
+      - key: SESSION_SECURE_COOKIE
+        value: true
+      - key: CACHE_STORE
+        value: database
+      - key: QUEUE_CONNECTION
+        value: sync
+      - key: TRUSTED_PROXIES
+        value: "*"
+
+databases:
+  - name: support-tickets-db
+    plan: free
+    databaseName: support_tickets
+    user: support_tickets

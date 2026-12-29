@@ -1,0 +1,140 @@
+/* ===== Charte graphique ===== */
+:root {
+    --brand: #4f46e5;
+    --brand-dark: #4338ca;
+    --ink: #0f172a;
+    --muted: #64748b;
+    --bg: #f1f5f9;
+    --border: #e2e8f0;
+    --radius: 14px;
+    --shadow: 0 1px 2px rgba(15, 23, 42, .06), 0 8px 24px rgba(15, 23, 42, .06);
+
+    /* On redéfinit les variables de Bootstrap pour changer sa couleur principale */
+    --bs-primary: #4f46e5;
+    --bs-primary-rgb: 79, 70, 229;
+    --bs-link-color: #4f46e5;
+    --bs-link-color-rgb: 79, 70, 229;
+    --bs-link-hover-color: #4338ca;
+    --bs-body-color: #0f172a;
+    --bs-body-font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+body {
+    background: var(--bg);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5 {
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+/* ===== Barre de navigation ===== */
+.app-navbar {
+    background: linear-gradient(90deg, #1e1b4b 0%, #4f46e5 100%);
+    box-shadow: 0 4px 16px rgba(30, 27, 75, .25);
+}
+
+.app-navbar .nav-link {
+    color: rgba(255, 255, 255, .8);
+    border-radius: 8px;
+    padding: .45rem .8rem;
+    transition: background .15s, color .15s;
+}
+
+.app-navbar .nav-link:hover,
+.app-navbar .nav-link.active {
+    color: #fff;
+    background: rgba(255, 255, 255, .15);
+}
+
+.user-chip {
+    display: inline-block;
+    color: #fff;
+    background: rgba(255, 255, 255, .12);
+    border-radius: 999px;
+    padding: .3rem .8rem;
+    font-size: .9rem;
+}
+
+/* ===== Cartes ===== */
+.card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.card-header {
+    background: transparent;
+    font-weight: 600;
+    border-bottom: 1px solid var(--border);
+}
+
+/* ===== Boutons ===== */
+.btn {
+    border-radius: 10px;
+    font-weight: 500;
+}
+
+.btn-primary {
+    --bs-btn-bg: #4f46e5;
+    --bs-btn-border-color: #4f46e5;
+    --bs-btn-hover-bg: #4338ca;
+    --bs-btn-hover-border-color: #4338ca;
+    --bs-btn-active-bg: #3730a3;
+    --bs-btn-active-border-color: #3730a3;
+    --bs-btn-disabled-bg: #4f46e5;
+    --bs-btn-disabled-border-color: #4f46e5;
+}
+
+/* ===== Formulaires ===== */
+.form-label {
+    font-weight: 500;
+    font-size: .9rem;
+}
+
+.form-control,
+.form-select {
+    border-radius: 10px;
+    padding: .6rem .8rem;
+    border-color: var(--border);
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: #818cf8;
+    box-shadow: 0 0 0 .25rem rgba(79, 70, 229, .15);
+}
+
+/* ===== Tableaux ===== */
+.table thead th {
+    text-transform: uppercase;
+    font-size: .75rem;
+    letter-spacing: .05em;
+    color: var(--muted);
+    border-bottom-width: 1px;
+}
+
+/* ===== Badges et alertes ===== */
+.badge {
+    font-weight: 600;
+    padding: .45em .75em;
+    border-radius: 999px;
+}
+
+.alert {
+    border: 0;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+/* ===== Pied de page ===== */
+.app-footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: .85rem;
+    padding: 1.5rem 0;
+}
